@@ -111,6 +111,18 @@ impl NetworkManager {
             .get(name)
             .ok_or_else(|| NetError::InterfaceNotFound(name.to_string()))
     }
+
+    /// All configured interfaces (name order for deterministic output).
+    pub fn interfaces(&self) -> Vec<NetInterface> {
+        let mut v: Vec<NetInterface> = self.interfaces.values().cloned().collect();
+        v.sort_by(|a, b| a.name.cmp(&b.name));
+        v
+    }
+
+    /// All configured routes.
+    pub fn routes(&self) -> &[Route] {
+        &self.routes
+    }
 }
 
 #[cfg(test)]
