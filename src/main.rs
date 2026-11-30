@@ -4,8 +4,8 @@
 //! State persists as JSON under `$XDG_STATE_HOME/sigmaos/` (default
 //! `~/.local/state/sigmaos/network-manager.json`).
 
-use sigmaos_network_manager::{LinkState, NetInterface, NetworkManager, Route};
 use serde::{Deserialize, Serialize};
+use sigmaos_network_manager::{LinkState, NetInterface, NetworkManager, Route};
 use std::env;
 use std::fs;
 use std::path::PathBuf;
@@ -21,7 +21,9 @@ fn state_path() -> PathBuf {
     let base = env::var_os("XDG_STATE_HOME")
         .map(PathBuf::from)
         .unwrap_or_else(|| {
-            let mut p = env::var_os("HOME").map(PathBuf::from).unwrap_or_else(|| PathBuf::from("/tmp"));
+            let mut p = env::var_os("HOME")
+                .map(PathBuf::from)
+                .unwrap_or_else(|| PathBuf::from("/tmp"));
             p.push(".local/state");
             p
         });
@@ -119,15 +121,22 @@ fn main() {
                 if args.len() != 2 {
                     return Err(format!("usage: sigma-net {} <name>", args[0]));
                 }
-                let state = if args[0] == "up" { LinkState::Up } else { LinkState::Down };
+                let state = if args[0] == "up" {
+                    LinkState::Up
+                } else {
+                    LinkState::Down
+                };
                 let label = format!("{:?}", state);
-                nm.set_link_state(&args[1], state).map_err(|e| e.to_string())?;
+                nm.set_link_state(&args[1], state)
+                    .map_err(|e| e.to_string())?;
                 save(&nm)?;
                 println!("{} -> {}", args[1], label);
             }
             "route-add" => {
                 if args.len() != 5 {
-                    return Err("usage: sigma-net route-add <dest/prefix> <gw> <iface> <metric>".into());
+                    return Err(
+                        "usage: sigma-net route-add <dest/prefix> <gw> <iface> <metric>".into(),
+                    );
                 }
                 let metric: u32 = args[4].parse().map_err(|_| "invalid metric".to_string())?;
                 nm.add_route(Route {
@@ -138,7 +147,10 @@ fn main() {
                 })
                 .map_err(|e| e.to_string())?;
                 save(&nm)?;
-                println!("route {} via {} dev {} metric {}", args[1], args[2], args[3], metric);
+                println!(
+                    "route {} via {} dev {} metric {}",
+                    args[1], args[2], args[3], metric
+                );
             }
             "route-remove" => {
                 if args.len() != 2 {
