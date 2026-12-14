@@ -6,3 +6,7 @@ description = "Declarative network interface and routing configuration"
 maintainer = "AaryanSinghChauhan09"
 license = "GPL-3.0-or-later"
 rolling = true
+
+[cross_references]
+consumed_by = ["SigmaOS-ISO", "SigmaOS-first-boot"]
+consumes = []

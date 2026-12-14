@@ -10,6 +10,7 @@ use std::env;
 use std::fs;
 use std::path::PathBuf;
 use std::process::exit;
+use tracing_subscriber::EnvFilter;
 
 #[derive(Serialize, Deserialize, Default)]
 struct State {
@@ -72,6 +73,13 @@ fn usage() -> ! {
 }
 
 fn main() {
+    // Initialize tracing with SIGMAOS_LOG env var (defaults to "info")
+    let env_filter = EnvFilter::try_from_default_env()
+        .or_else(|_| EnvFilter::try_new(env::var("SIGMAOS_LOG").as_deref().unwrap_or("info")))
+        .unwrap_or_else(|_| EnvFilter::new("info"));
+
+    tracing_subscriber::fmt().with_env_filter(env_filter).init();
+
     let args: Vec<String> = env::args().skip(1).collect();
     if args.is_empty() {
         usage();
@@ -115,6 +123,7 @@ fn main() {
                 })
                 .map_err(|e| e.to_string())?;
                 save(&nm)?;
+                tracing::info!("added interface {}", args[1]);
                 println!("added interface {}", args[1]);
             }
             "up" | "down" => {
@@ -130,6 +139,7 @@ fn main() {
                 nm.set_link_state(&args[1], state)
                     .map_err(|e| e.to_string())?;
                 save(&nm)?;
+                tracing::info!(interface = %args[1], state = %label, "link state changed");
                 println!("{} -> {}", args[1], label);
             }
             "route-add" => {
@@ -147,6 +157,7 @@ fn main() {
                 })
                 .map_err(|e| e.to_string())?;
                 save(&nm)?;
+                tracing::info!(destination = %args[1], gateway = %args[2], interface = %args[3], metric = %metric, "route added");
                 println!(
                     "route {} via {} dev {} metric {}",
                     args[1], args[2], args[3], metric
@@ -158,6 +169,7 @@ fn main() {
                 }
                 nm.remove_route(&args[1]).map_err(|e| e.to_string())?;
                 save(&nm)?;
+                tracing::info!(destination = %args[1], "route removed");
                 println!("removed route {}", args[1]);
             }
             "status" => {
