@@ -1,6 +1,6 @@
 ---
 name: sigmaos-network-manager-maintenance
-description: Maintain SigmaOS-network-manager (system): Declarative network interface and routing configuration
+description: "Maintain SigmaOS-network-manager (system): Declarative network interface and routing configuration"
 ---
 
 # SigmaOS-network-manager Maintenance & Parity Skill
