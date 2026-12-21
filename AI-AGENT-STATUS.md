@@ -8,7 +8,7 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 - **Component:** SigmaOS-network-manager
 - **Description:** Declarative network interface and routing configuration
-- **Implementation:** Rust crate — 2 source file(s), ~464 LOC
+- **Implementation:** Rust — 2 source file(s), ~464 LOC + 1 shell script(s), ~79 LOC
 - **Language:** rust · **Maturity:** unknown
 - **Tests:** no `tests/` dir · **CI workflows:** 1
 - **Last commit:** docs(readme): document real CLI and model (2026-12-21)
