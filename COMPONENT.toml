@@ -10,3 +10,6 @@ rolling = true
 [cross_references]
 consumed_by = ["SigmaOS-ISO", "SigmaOS-first-boot"]
 consumes = []
+
+[maturity]
+status = "implemented"
