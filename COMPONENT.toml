@@ -11,5 +11,9 @@ rolling = true
 consumed_by = ["SigmaOS-ISO", "SigmaOS-first-boot"]
 consumes = []
 
+[contract]
+provides = []
+depends_on = ["SigmaOS-system"]
+
 [maturity]
 status = "implemented"
