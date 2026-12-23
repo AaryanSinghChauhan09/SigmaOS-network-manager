@@ -1,7 +1,7 @@
 [component]
 name = "SigmaOS-network-manager"
 version = "0.1.0"
-category = "networking"
+category = "Network"
 description = "Declarative network interface and routing configuration"
 maintainer = "AaryanSinghChauhan09"
 language = "rust"
