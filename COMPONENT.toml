@@ -1,5 +1,5 @@
 [component]
-name = "network-manager"
+name = "SigmaOS-network-manager"
 version = "0.1.0"
 category = "networking"
 description = "Declarative network interface and routing configuration"
